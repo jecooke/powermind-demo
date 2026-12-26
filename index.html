@@ -124,7 +124,12 @@
     }
 
     function showError(e) {
-      document.getElementById("loading").remove();
+      // A crash after startup already succeeded (the has_panicked() poll
+      // below) finds no "loading" div left to remove — it was removed once,
+      // right after start() resolved. Only tried pre-start, so this never
+      // throws and masks the real error with a "Cannot read properties of
+      // null" of its own, found by actually hitting a later panic.
+      document.getElementById("loading")?.remove();
       const box = document.getElementById("error");
       box.textContent = "Power Mind failed to start:\n" + e;
       box.style.display = "flex";
