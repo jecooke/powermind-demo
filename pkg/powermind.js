@@ -925,10 +925,6 @@ function __wbg_get_imports() {
             const ret = arg0.matches;
             return ret;
         },
-        __wbg_maxTouchPoints_0add417638a9f673: function(arg0) {
-            const ret = arg0.maxTouchPoints;
-            return ret;
-        },
         __wbg_metaKey_7ba420410fbe0029: function(arg0) {
             const ret = arg0.metaKey;
             return ret;
